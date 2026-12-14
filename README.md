@@ -1,6 +1,8 @@
 # Rex Floax
 
-A worse version of the tmux [floax](https://github.com/omerxx/tmux-floax) plugin by [**omerxx**](https://github.com/omerxx) implemented in [Rex](https://www.superlogical.com/rex).
+A worse version of the tmux [floax](https://github.com/omerxx/tmux-floax) plugin by [omerxx](https://github.com/omerxx) implemented for [rex](https://www.superlogical.com/rex).
+
+![preview](assets/preview.png)
 
 Press a key to open a floating terminal over your current tab. Press it again to hide it. Press it a third time and you're back in the same shell, with everything still running.
 
@@ -16,7 +18,7 @@ Press a key to open a floating terminal over your current tab. Press it again to
 
 1. Download `floax.lua` into your Rex config directory:
 
-```sh
+```bash
 curl -fsSL -o ~/.config/rex/floax.lua https://raw.githubusercontent.com/Yahddyyp/rex-floax/refs/heads/main/floax.lua
 ```
 
@@ -38,14 +40,18 @@ Edit the `FLOAX` table at the top of `floax.lua`:
 
 ```lua
 local FLOAX = {
-	bounds = { 0.1, 0.1, 0.8, 0.8 }, -- { x, y, width, height }
+  bounds = { 0.1, 0.1, 0.8, 0.8 }, -- { x, y, width, height }
 }
 ```
 
-`bounds` is the position and size of the floating terminal as fractions of the window, each between 0 and 1. `x` and `y` are the top-left corner. `x + width` and `y + height` can't exceed 1.
+`bounds` is { x, y, width, height }, each a fraction of the window from 0 to 1.
+x is the distance from the window's left edge and y is the distance from its top edge, which places the terminal's top-left corner.
+width and height are its size. The terminal has to fit inside the window, so x + width and y + height can't exceed 1.
 
 ## Limitations
 
 - Each window has its own floax. It isn't one terminal shared across tabs.
 - The layer id is only kept in memory. If the script reloads while floax is open and its original pane has been closed, the next press creates a second layer.
 - Any other floating terminal labeled `floax` in the same window will conflict with it.
+
+<p align="center"><a href="https://github.com/Yahddyyp/rex-floax/blob/main/LICENSE"><img src="https://img.shields.io/static/v1.svg?style=for-the-badge&label=License&message=MIT&logoColor=cdd6f4&colorA=1e1e2e&colorB=cba6f7"/></a></p>
